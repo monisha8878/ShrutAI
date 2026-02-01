@@ -23,3 +23,13 @@ def create_agent():
     )
 
     return agent
+# agent.py (or wherever this lives)
+
+def run_agent(user_text: str) -> str:
+    agent = create_agent()
+
+    try:
+        response = agent.run(user_text)
+        return response
+    except Exception:
+        return "ESCALATE"
